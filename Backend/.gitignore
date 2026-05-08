@@ -1,0 +1,22 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.env
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Large model / data artifacts
+*.pkl
+*.joblib
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+erDiagram
+    USERS {
+        ObjectId _id PK "Unique identifier"
+        String full_name "User's display name"
+        String email "User's email (UNIQUE)"
+        String password "Hashed password"
+        String role "Default: 'user' or 'admin'"
+        DateTime created_at "Account creation timestamp"
+        DateTime updated_at "Profile modification timestamp"
+        DateTime last_login "Last active session timestamp"
+    }
+    
+    PREDICTIONS {
+        ObjectId _id PK "Unique identifier"
+        ObjectId user_id FK "References USERS._id"
+        String match_teams "e.g., 'MI vs CSK'"
+        String batting_team "Home Team selection"
+        String bowling_team "Away Team selection"
+        Float predicted_score "Algorithm projection"
+        DateTime date "Time of prediction"
+        Float actual_score "Stored after match completes"
+        Float accuracy "Calculated prediction accuracy"
+    }
+    
+    TEAMS {
+        ObjectId _id PK "Unique identifier"
+        String name "e.g., 'Mumbai Indians' (UNIQUE)"
+    }
+    
+    MATCHES {
+        ObjectId _id PK "Unique identifier"
+        String team1 "Home team name"
+        String team2 "Away team name"
+        DateTime date "Scheduled match date"
+        String venue "Stadium name"
+    }
+    
+    USERS ||--o{ PREDICTIONS : "generates (1-to-Many)"
